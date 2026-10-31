@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paneo · Artículos</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body>
+  <div id="cabecera"></div>
+
+  <main>
+    <!-- Artículo destacado (lo rellena js/portada.js) -->
+    <section class="destacado contenedor" id="destacado" aria-label="Artículo destacado"></section>
+
+    <!-- Buscador y filtros -->
+    <section class="contenedor" id="articulos">
+      <div class="barra-filtros">
+        <h2>Últimos artículos</h2>
+        <input type="search" id="buscador" placeholder="Buscar por título, autor o tema" aria-label="Buscar artículos">
+      </div>
+      <div class="categorias" id="filtros" role="group" aria-label="Filtrar por categoría"></div>
+      <p id="contador" class="meta"></p>
+      <div class="rejilla" id="rejilla"></div>
+      <p id="vacio" class="vacio" hidden>No hay artículos que coincidan. Prueba con otra palabra o quita el filtro.</p>
+    </section>
+  </main>
+
+  <div id="pie"></div>
+  <script src="js/datos.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/portada.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paneo · Edición 01</title>
+  <meta name="description" content="Paneo, revista digital de política hecha por jóvenes. Escribir, cuestionar y proponer.">
+  <meta property="og:title" content="Paneo · Edición 01">
+  <meta property="og:description" content="Revista digital de política hecha por jóvenes. Escribir, cuestionar y proponer.">
+  <link rel="stylesheet" href="css/lector.css">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="index.html" aria-label="Paneo, inicio"><img src="img/logo.png" alt="Paneo"><small>Edición 01 · Noviembre</small></a>
+    <nav>
+      <button id="btn-indice">Índice</button>
+      <button id="btn-ampliar">Ampliar</button>
+      <button id="btn-pantalla" class="solo-grande">Pantalla completa</button>
+      <a href="articulos.html">Leer en texto</a>
+      <a href="colaboradores.html" class="solo-grande">Colaboradores</a>
+      <a href="acerca.html" class="solo-grande">Acerca de</a>
+    </nav>
+  </header>
+
+  <main class="escenario">
+    <button class="flecha izq" id="ant" aria-label="Página anterior">‹</button>
+    <div id="libro" class="libro" aria-live="polite"></div>
+    <button class="flecha der" id="sig" aria-label="Página siguiente">›</button>
+  </main>
+
+  <footer class="control">
+    <span id="posicion"></span>
+    <input type="range" id="deslizador" min="1" value="1" aria-label="Ir a una página">
+  </footer>
+
+  <aside id="indice" class="indice" hidden>
+    <button id="cerrar-indice" class="cerrar">Cerrar</button>
+    <h2>Índice</h2>
+    <ol id="lista-indice"></ol>
+  </aside>
+
+  <div id="ampliado" class="ampliado" hidden>
+    <button id="cerrar-ampliado" class="cerrar">Cerrar</button>
+    <div id="contenido-ampliado"></div>
+  </div>
+
+  <script src="js/datos.js"></script>
+  <script src="js/lector.js"></script>
+</body>
+</html>

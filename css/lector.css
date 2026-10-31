@@ -1,0 +1,56 @@
+/* lector.css · Aspecto del lector de la revista */
+:root { --fondo: #14224f; --texto: #ffffff; --acento: #e0a100; --sans: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; --serif: Georgia, "Times New Roman", serif; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--fondo); color: var(--texto); font-family: var(--sans); display: grid; grid-template-rows: auto 1fr auto; height: 100dvh; overflow: hidden; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+
+/* Barra superior */
+.barra { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .6rem 1rem; }
+.marca { display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; }
+.marca img { height: 28px; width: auto; display: block; }
+.marca small { font: 400 .75rem var(--sans); opacity: .75; margin: 0; }
+.barra nav { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.barra button, .barra nav a { font: 500 .85rem var(--sans); color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.4); border-radius: 4px; padding: .4rem .75rem; cursor: pointer; text-decoration: none; }
+.barra button:hover, .barra nav a:hover { background: rgba(255,255,255,.12); }
+
+/* Escenario: aquí se ven las páginas */
+.escenario { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: .5rem 3.2rem; min-height: 0; }
+.libro { width: 100%; display: flex; justify-content: center; align-items: center; }
+.libro img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 150px); background: #fff; box-shadow: 0 10px 35px rgba(0,0,0,.5); }
+.libro.doble img { max-width: 50%; }
+.libro.sig img { animation: entra-sig .3s ease-out; }
+.libro.ant img { animation: entra-ant .3s ease-out; }
+@keyframes entra-sig { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes entra-ant { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+
+.flecha { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; }
+.flecha:hover:not(:disabled) { background: rgba(255,255,255,.3); }
+.flecha:disabled { opacity: .25; cursor: default; }
+.izq { left: .5rem; } .der { right: .5rem; }
+
+/* Barra inferior */
+.control { display: flex; align-items: center; gap: 1rem; padding: .6rem 1.2rem .9rem; justify-content: center; }
+#posicion { min-width: 9.5rem; font-size: .9rem; }
+#deslizador { flex: 1; max-width: 560px; accent-color: var(--acento); }
+
+/* Panel de índice y vista ampliada */
+.indice { position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 92vw); background: #fff; color: #16202e; padding: 1.2rem; overflow: auto; box-shadow: -8px 0 30px rgba(0,0,0,.4); z-index: 10; }
+.indice h2 { font: 700 1.6rem var(--serif); margin: 0 0 .8rem; }
+.indice ol { list-style: none; padding: 0; margin: 0; }
+.indice li button { width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid #dde1e7; padding: .7rem .2rem; cursor: pointer; font: inherit; color: inherit; }
+.indice li button:hover { background: #f0f3fa; }
+.indice li small { display: block; color: #5b6675; font-size: .8rem; }
+.cerrar { float: right; font: 500 .85rem var(--sans); border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 4px; padding: .35rem .7rem; cursor: pointer; }
+.ampliado { position: fixed; inset: 0; background: #0b1236; overflow: auto; z-index: 20; padding: 1rem; }
+.ampliado .cerrar { position: fixed; top: .8rem; right: 1rem; background: #0b1236; color: #fff; z-index: 21; }
+.ampliado img { display: block; width: 100%; max-width: 1000px; margin: 2.8rem auto 1rem; background: #fff; }
+
+@media (max-width: 640px) {
+  .solo-grande { display: none; }
+  .escenario { padding: .3rem 2.6rem; }
+  .flecha { width: 36px; height: 36px; }
+  .izq { left: .2rem; } .der { right: .2rem; }
+  #posicion { min-width: 7.5rem; font-size: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .libro img { animation: none !important; } }

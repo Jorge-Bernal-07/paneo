@@ -14,6 +14,7 @@ function autorDe(art) {
   const ids = [].concat(art.autor);
   return { nombre: ids.map(i => COLABORADORES.find(c => c.id === i).nombre).join(" y ") };
 }
+function etiquetaEd(a) { return EDICIONES.find(e => e.id === a.edicion).nombre; }
 function claseCat(nombre) { return "cat-" + CATEGORIAS.indexOf(nombre); }
 
 // "Imagen" de demostración: un bloque de color por categoría (sin archivos externos)
@@ -28,7 +29,7 @@ function tarjeta(art) {
     <p class="meta"><a class="etiqueta" href="articulos.html?cat=${encodeURIComponent(art.categoria)}#articulos">${art.categoria}</a></p>
     <h3><a href="articulo.html?id=${art.id}">${art.titulo}</a></h3>
     <p>${art.resumen}</p>
-    <p class="meta">${autorDe(art).nombre} · ${SITIO.edicion}</p>
+    <p class="meta">${autorDe(art).nombre} · ${etiquetaEd(art)}</p>
   </article>`;
 }
 
@@ -47,6 +48,6 @@ $("#cabecera").innerHTML = `
   </header>`;
 $("#pie").innerHTML = `
   <footer class="pie"><div class="contenedor">
-    <strong>${SITIO.nombre}</strong> · ${SITIO.edicion}
+    <strong>${SITIO.nombre}</strong>
     <p>Los artículos expresan la opinión de sus autores. · <a href="acerca.html">Acerca de</a> · <a href="https://www.instagram.com/accionjuvenilaguascalientes/" target="_blank" rel="noopener">Instagram</a></p>
   </div></footer>`;

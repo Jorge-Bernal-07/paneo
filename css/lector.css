@@ -14,6 +14,10 @@ body { background: var(--fondo); color: var(--texto); font-family: var(--sans); 
 .barra button, .barra nav a { font: 500 .85rem var(--sans); color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.4); border-radius: 4px; padding: .4rem .75rem; cursor: pointer; text-decoration: none; }
 .barra button:hover, .barra nav a:hover { background: rgba(255,255,255,.12); }
 
+#sel-edicion { font: 500 .85rem var(--sans); color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.4); border-radius: 4px; padding: .4rem .5rem; }
+#sel-edicion option { color: #16202e; }
+.barra .marca { margin-right: .5rem; }
+
 /* Escenario: aquí se ven las páginas */
 .escenario { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: .5rem 3.2rem; min-height: 0; }
 .libro { width: 100%; display: flex; justify-content: center; align-items: center; }

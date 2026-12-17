@@ -8,11 +8,20 @@
 
 const SITIO = {
   nombre: "Paneo",
-  lema: "Escribir, cuestionar y proponer",
-  edicion: "Edición 01 · Noviembre"
+  lema: "Escribir, cuestionar y proponer"
 };
 
-const CATEGORIAS = ["Internacional", "Nacional", "Sociedad", "Opinión", "Tecnología y democracia"];
+const CATEGORIAS = ["Internacional", "Nacional", "Economía", "Sociedad", "Opinión", "Tecnología y democracia"];
+
+// Ediciones de la revista. "carpeta" = donde están las páginas como imagen (p-01.jpg ...).
+// "fijas" = páginas que aparecen en el índice del lector además de los artículos.
+const EDICIONES = [
+  { id: 1, nombre: "Edición 01 · Noviembre", corto: "Edición 01", carpeta: "img/paginas", total: 24,
+    fijas: [{ t: "Portada", p: 1 }, { t: "Índice y créditos", p: 2 }, { t: "Pausa publicitaria", p: 19 }] },
+  { id: 2, nombre: "Edición 02", corto: "Edición 02", carpeta: "img/ed2", total: 24,
+    fijas: [{ t: "Portada", p: 1 }, { t: "Índice", p: 2 }, { t: "Autores", p: 3 },
+            { t: "Convocatoria abierta", p: 10 }, { t: "Bosque Urbano Productivo (BUP)", p: 15 }] }
+];
 
 // Nombres tomados de la página de créditos de la revista.
 const COLABORADORES = [
@@ -24,13 +33,23 @@ const COLABORADORES = [
   { id: "larissa-m",     nombre: "Larissa M.",               rol: "Diseño y colaboradora" },
   { id: "rita-reyes",    nombre: "Rita Lucrecia Reyes Escalante", rol: "Colaboradora" },
   { id: "jose-cadena",   nombre: "José de Jesús Cadena Juárez", rol: "Colaborador" },
-  { id: "jorge-bernal",  nombre: "Jorge Bernal Herrera",     rol: "Página web" }
+  { id: "jorge-bernal",  nombre: "Jorge Bernal Herrera",     rol: "Página web" },
+  { id: "luis-pazos",       nombre: "Luis Pazos",           rol: "Colaboración" },
+  { id: "isaias-barajas",  nombre: "Isaías Barajas",       rol: "Colaboración" },
+  { id: "ethel-danae",     nombre: "Ethel Danae",          rol: "Colaboración" },
+  { id: "edson-gallegos",  nombre: "Edson Gallegos",       rol: "Colaboración" },
+  { id: "ines-brand",      nombre: "Ines Brand",           rol: "Colaboración" },
+  { id: "gerardo-vazquez", nombre: "Gerardo Vázquez",      rol: "Colaboración" },
+  { id: "frederich-cervantes", nombre: "Frederich Cervantes", rol: "Colaboración" },
+  { id: "arturo-avila",    nombre: "Arturo Avila",         rol: "Colaboración" },
+  { id: "redaccion",       nombre: "Paneo",                rol: "Redacción", oculto: true }
 ];
 
-const pag = (...n) => n.map(x => "img/paginas/p-" + String(x).padStart(2, "0") + ".jpg");
+const pag = (...n) => n.map(x => "img/paginas/p-" + String(x).padStart(2, "0") + ".jpg");   // Edición 01
+const pag2 = (...n) => n.map(x => "img/ed2/p-" + String(x).padStart(2, "0") + ".jpg");     // Edición 02
 
 const ARTICULOS = [
-  { id: "internacional", destacado: true, categoria: "Internacional", autor: ["vidal-campos", "diego-brand"],
+  { id: "internacional", categoria: "Internacional", autor: ["vidal-campos", "diego-brand"],
     titulo: "Internacional", resumen: "Dos textos sobre política exterior: el adelanto electoral en España y el debate sobre la regulación de contenidos digitales en la Unión Europea.", paginas: pag(4, 5),
     cuerpo: [
           "## Por Vidal Campos",
@@ -207,5 +226,44 @@ const ARTICULOS = [
           "<strong>3. Auditoría Algorítmica y Código Abierto.</strong> Todo software debe ser de código abierto, con comités de auditoría cívico-académica integrados por universidades y sociedad civil.",
           "## VI. Conclusión: La técnica al servicio de la libertad y el sentido de trascendencia",
           "La modernización de la arquitectura electoral no es una meta puramente técnica ni un capricho de eficiencia burocrática; es un deber ético con el futuro. Escribir, cuestionar y proponer —el lema que convoca a las voces jóvenes en PANEO— adquiere aquí su sentido más pleno: trascender implica atreverse a diseñar las instituciones del mañana; construir una transparencia que sea una garantía matemática; y asegurar que la libertad de cada joven encuentre un canal seguro, inalterable y vibrante para transformar su realidad."
-    ] }
+    ] },
+
+  // ===== Edición 02 =====
+  { id: "estados-unidos-se-pinta-de-azul", destacado: true, edicion: 2, categoria: "Internacional", autor: "vidal-campos",
+    titulo: "¿Estados Unidos se pinta de azul?", resumen: "Lee este artículo en la revista (Edición 02).", paginas: pag2(4, 5) },
+  { id: "ineptitud-presidencial", edicion: 2, categoria: "Nacional", autor: "luis-pazos",
+    titulo: "Ineptitud presidencial", resumen: "Lee este artículo en la revista (Edición 02).", paginas: pag2(6) },
+  { id: "alianza-medios-politica", edicion: 2, categoria: "Sociedad", autor: "isaias-barajas",
+    titulo: "La alianza entre los medios de comunicación y la política", resumen: "Lee este artículo en la revista (Edición 02).", paginas: pag2(7),
+    cuerpo: [
+          "En la actualidad, los jóvenes somos el motor del cambio social, y los medios de comunicación se han convertido en nuestro principal canal para informarnos, expresarnos y conectar con la realidad que nos rodea. Cuando la política y los medios de comunicación trabajan de manera honesta, transparente y responsable, se crea una alianza capaz de generar un impacto profundo y positivo en la juventud, permitiéndonos participar activamente en la construcción de nuestra sociedad.",
+          "Los medios tienen la misión de acercar la política a los jóvenes, rompiendo la idea de que los asuntos públicos son temas alejados o aburridos. A través de noticias veraces, reportajes, entrevistas y espacios de opinión, nos permiten conocer las propuestas, los retos y las decisiones que toman las autoridades, ayudándonos a formar un criterio propio, crítico y fundamentado. Sin esta información clara, es muy difícil que nosotros, como jóvenes, podamos tomar decisiones conscientes al momento de votar, manifestarnos o colaborar en proyectos comunitarios.",
+          "Por su parte, la política tiene la obligación de escuchar a la juventud y utilizar los medios para dialogar con nosotros, no solo para promover campañas, sino para responder a nuestras necesidades: educación, empleo, seguridad y bienestar. Cuando los gobiernos y los representantes políticos usan los espacios comunicativos para dar explicaciones, aceptar críticas y cumplir con sus promesas, recuperan la confianza de los jóvenes, motivándonos a involucrarnos en la vida pública.",
+          "Es fundamental que esta relación se base en la ética. Los medios deben evitar la desinformación, las noticias falsas y la manipulación, y la política debe respetar la libertad de expresión y la autonomía de los espacios comunicativos. Si se respetan estos valores, la combinación entre comunicación y política se convierte en una fuerza poderosa: inspira a los jóvenes a involucrarse, a defender sus derechos y a trabajar por un país más justo.",
+          "En conclusión, la unión responsable entre los medios de comunicación y la política es indispensable para formar una juventud informada, participativa y comprometida.",
+          "No se trata solo de transmitir mensajes, sino de construir puentes que permitan que la voz de los jóvenes sea escuchada, valorada y tomada en cuenta para transformar nuestra sociedad."
+    ] },
+  { id: "fahrenheit-451", edicion: 2, categoria: "Sociedad", autor: "ethel-danae",
+    titulo: "Fahrenheit 451", resumen: "Lee este artículo en la revista (Edición 02).", paginas: pag2(8, 9) },
+  { id: "y-la-salud-para-cuando", edicion: 2, categoria: "Sociedad", autor: "edson-gallegos",
+    titulo: "¿Y la salud para cuándo?", resumen: "Lee este artículo en la revista (Edición 02).", paginas: pag2(11) },
+  { id: "espana-despierta-en-azul", edicion: 2, categoria: "Internacional", autor: "diego-brand",
+    titulo: "España despierta en azul", resumen: "Lee este artículo en la revista (Edición 02).", paginas: pag2(12, 13) },
+  { id: "plaga-naranja", edicion: 2, categoria: "Internacional", autor: "ines-brand",
+    titulo: "Plaga Naranja", resumen: "Lee este artículo en la revista (Edición 02).", paginas: pag2(14) },
+  { id: "donde-estan", edicion: 2, categoria: "Sociedad", autor: "redaccion",
+    titulo: "¿Dónde están?", resumen: "Lee este artículo en la revista (Edición 02).", paginas: pag2(16, 17) },
+  { id: "falso-espejo-del-fascismo", edicion: 2, categoria: "Opinión", autor: "diego-brand",
+    titulo: "El falso espejo del fascismo", resumen: "Lee este artículo en la revista (Edición 02).", paginas: pag2(18) },
+  { id: "feliz-navidad", edicion: 2, categoria: "Opinión", autor: "diego-brand",
+    titulo: "¡Feliz Navidad!", resumen: "Lee este artículo en la revista (Edición 02).", paginas: pag2(19) },
+  { id: "peso-mexicano-pierde-fuerza", edicion: 2, categoria: "Economía", autor: "gerardo-vazquez",
+    titulo: "El peso mexicano pierde fuerza", resumen: "Lee este artículo en la revista (Edición 02).", paginas: pag2(20) },
+  { id: "valor-del-conservadurismo", edicion: 2, categoria: "Opinión", autor: "frederich-cervantes",
+    titulo: "El valor del conservadurismo", resumen: "Lee este artículo en la revista (Edición 02).", paginas: pag2(21) },
+  { id: "mexico-en-el-g20", edicion: 2, categoria: "Internacional", autor: "arturo-avila",
+    titulo: "México en el G20", resumen: "Lee este artículo en la revista (Edición 02).", paginas: pag2(22, 23) }
 ];
+
+// Los artículos sin campo "edicion" son de la Edición 01
+ARTICULOS.forEach(a => { a.edicion = a.edicion || 1; });
